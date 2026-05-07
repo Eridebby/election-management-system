@@ -1,0 +1,310 @@
+"use client";
+
+import {
+  Card,
+  Text,
+  Group,
+  Flex,
+  ActionIcon,
+  Popover,
+  Skeleton,
+  Center,
+  Button,
+  Box,
+  Select,
+  Image,
+  Modal,
+  Stack,
+} from "@mantine/core";
+import { DatePicker } from "@mantine/dates";
+import { IconPlus } from "@tabler/icons-react";
+import { useQuery } from "@tanstack/react-query";
+import { useState } from "react";
+import { CompositeChart } from "@mantine/charts";
+import queryKeys from "@/utils/queryKeys";
+import _home from "@/api/_home";
+import IconX from "@/components/icons/IconX";
+import IconLinkedin from "@/components/icons/IconLinkedin";
+import IconFacebook from "@/components/icons/IconFacebook";
+import IconWhatsapp from "@/components/icons/IconWhatsapp";
+import IconTelegram from "@/components/icons/IconTelegram";
+import IconCopy from "@/components/icons/IconCopy";
+import { LuCalendar, LuListFilter, LuSearch } from "react-icons/lu";
+
+const Demo = () => {
+  const [opened, setOpened] = useState(false);
+  const [calendarOpened, setCalendarOpened] = useState(false);
+  const [selectedMonthDate, setSelectedMonthDate] = useState<Date>(new Date());
+
+  const startDate = new Date(
+    selectedMonthDate.getFullYear(),
+    selectedMonthDate.getMonth(),
+    1,
+  );
+
+  const endDate = new Date(
+    selectedMonthDate.getFullYear(),
+    selectedMonthDate.getMonth() + 1,
+    0,
+  );
+
+  const usersGrowthQuery = useQuery({
+    queryKey: [
+      queryKeys.GET_USER_GROWTH_DASHBOARD,
+      startDate.toISOString(),
+      endDate.toISOString(),
+    ],
+    queryFn: () =>
+      _home.getUsersGrowth({
+        start_date: startDate.toLocaleDateString("en-CA"),
+        end_date: endDate.toLocaleDateString("en-CA"),
+      }),
+    refetchOnWindowFocus: false,
+  });
+
+  const usersData = usersGrowthQuery.data;
+
+  const chartData =
+    usersData?.daily_growth.map((entry) => ({
+      date: new Date(entry.date).toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "short",
+      }),
+      Users: entry.count,
+    })) ?? [];
+
+  const displayLabel = `${startDate.toLocaleDateString("en-GB", {
+    month: "short",
+    year: "numeric",
+  })}`;
+
+  return (
+    <>
+      <Card withBorder radius="md" p="md">
+        <Flex
+          justify="space-between"
+          align="center"
+          className="w-full gap-4 flex-wrap"
+          mb={20}
+        >
+          {/* LEFT SIDE */}
+          <Box className="flex-shrink-0">
+            <Text fw={600} fz={16}>
+              Poll Questions & Responses
+            </Text>
+          </Box>
+
+          {/* RIGHT SIDE */}
+          <Group gap="md" wrap="wrap">
+            <Button
+              leftSection={<IconPlus size={16} />}
+              style={{ backgroundColor: "#246F3F" }}
+              className="hover:bg-[#1f5d35] text-white rounded-md flex-shrink-0"
+            >
+              Export PDF
+            </Button>
+
+            <Button
+              variant="outline"
+              w={115}
+              c="dimmed"
+              onClick={() => setOpened(true)}
+              rightSection={
+                <Image
+                  src="/images/share.svg"
+                  width={80}
+                  height={80} // you can adjust height if needed
+                  alt="filter icon"
+                />
+              }
+              style={{
+                //   boxShadow: inputProps.styles.input.boxShadow,
+                borderColor: "#D0D5DD",
+                position: "relative",
+              }}
+            >
+              Share
+            </Button>
+
+            <Button
+              variant="outline"
+              w={115}
+              c="dimmed"
+              // onClick={() => setOpenModal(true)}
+              rightSection={
+                <Image
+                  src="/images/filter.svg"
+                  width={80}
+                  height={80} // you can adjust height if needed
+                  alt="filter icon"
+                />
+              }
+              style={{
+                //   boxShadow: inputProps.styles.input.boxShadow,
+                borderColor: "#D0D5DD",
+                position: "relative",
+              }}
+            >
+              Filter
+            </Button>
+          </Group>
+        </Flex>
+        <Card withBorder radius="md" p="md">
+          {/* {chartData.length > 0 ? (
+          <CompositeChart
+            h={350}
+            mt={10}
+            data={chartData}
+            dataKey="date"
+            withLegend
+            maxBarWidth={30}
+            series={[
+              { name: "Users", color: "url(#green-gradient)", type: "area" },
+            ]}
+          >
+            <defs>
+              <linearGradient id="green-gradient" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="60%" stopColor="green" stopOpacity={0.6} />
+                <stop offset="100%" stopColor="green" stopOpacity={0} />
+              </linearGradient>
+            </defs>
+          </CompositeChart>
+        ) : (
+          <Skeleton height={350} mt={30} radius="md" />
+        )} */}
+
+          {chartData.length > 0 ? (
+            <CompositeChart
+              h={350}
+              mt={10}
+              data={chartData}
+              dataKey="date"
+              withLegend
+              maxBarWidth={30}
+              series={[
+                { name: "Users", color: "url(#green-gradient)", type: "area" },
+              ]}
+            >
+              <defs>
+                <linearGradient id="green-gradient" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="60%" stopColor="green" stopOpacity={0.6} />
+                  <stop offset="100%" stopColor="green" stopOpacity={0} />
+                </linearGradient>
+              </defs>
+            </CompositeChart>
+          ) : (
+            <Flex
+              h={350}
+              mt={10}
+              align="center"
+              justify="center"
+              direction="column"
+              gap="md"
+            >
+              <img
+                src="/images/empty-box.png"
+                alt="No data"
+                style={{ width: 120, height: 120, objectFit: "contain" }}
+              />
+              <Text size="lg" fw={600}>
+                No Poll Responses Yet.
+              </Text>
+              <Center>
+                <Text size="sm" color="dimmed" style={{ textAlign: "center" }}>
+                  Polls help us stay ahead of public opinion. <br /> Create your
+                  first one or adjust filters
+                </Text>
+              </Center>
+            </Flex>
+          )}
+        </Card>
+      </Card>
+
+      <Modal
+        opened={opened}
+        // onClose={onClose}
+        onClose={() => setOpened(false)}
+        overlayProps={{
+          backgroundOpacity: 0.75,
+          blur: 6,
+        }}
+        title={<Text fw={600}>Share Poll</Text>}
+        size="sm"
+        centered
+        withCloseButton
+      >
+        <Stack align="center" gap="md" mt="sm">
+          {/* Social Icons */}
+          <Flex gap="lg" justify="center">
+            {/* Whatsapp */}
+            <Stack align="center" gap={4}>
+              <ActionIcon size="lg" radius="xl" variant="light" color="green">
+                <IconWhatsapp />
+              </ActionIcon>
+              <Text fz={12} c="#343940">
+                Whatsapp
+              </Text>
+            </Stack>
+
+            {/* Facebook */}
+            <Stack align="center" gap={4}>
+              <ActionIcon size="lg" radius="xl" variant="light" color="blue">
+                <IconFacebook />
+              </ActionIcon>
+              <Text fz={12} c="#343940">
+                Facebook
+              </Text>
+            </Stack>
+
+            {/* X */}
+            <Stack align="center" gap={4}>
+              <ActionIcon size="lg" radius="xl" variant="light" color="dark">
+                <IconX />
+              </ActionIcon>
+              <Text fz={12} c="#343940">
+                X
+              </Text>
+            </Stack>
+
+            {/* Telegram */}
+            <Stack align="center" gap={4}>
+              <ActionIcon size="lg" radius="xl" variant="light" color="blue">
+                <IconTelegram />
+              </ActionIcon>
+              <Text fz={12} c="#343940">
+                Telegram
+              </Text>
+            </Stack>
+
+            {/* LinkedIn */}
+            <Stack align="center" gap={4}>
+              <ActionIcon size="lg" radius="xl" variant="light" color="blue">
+                <IconLinkedin />
+              </ActionIcon>
+              <Text fz={12} c="#343940">
+                LinkedIn
+              </Text>
+            </Stack>
+          </Flex>
+
+          {/* Copy Link Button */}
+          <Button
+            fullWidth
+            variant="light"
+            color="red"
+            leftSection={<IconCopy fontSize={12} />}
+            radius="md"
+            mt="sm"
+            onClick={() => {
+              navigator.clipboard.writeText(window.location.href);
+            }}
+          >
+            Copy Link
+          </Button>
+        </Stack>
+      </Modal>
+    </>
+  );
+};
+
+export default Demo;

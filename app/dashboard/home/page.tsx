@@ -109,15 +109,16 @@ const Discounts = () => {
   return (
     <>
       <Stack gap={20}>
-        <Box className="flex-shrink-0">
-          <Text fw={600} fz={20}>
-            Welcome back, Anita 👋
-          </Text>
-
-          <Text fz={12} c="gray.6">
-            Here’s what’s happening in your region today.
-          </Text>
-        </Box>
+        <Group justify="space-between">
+          <Stack gap={0}>
+            <Text fw={600} fz={18}>
+              Welcome back, Anita 👋
+            </Text>
+            <Text fz={12} c={"#667185"} mt={5}>
+              Here’s what’s happening in your region today.
+            </Text>
+          </Stack>
+        </Group>
 
         <Stack gap={20}>
           <SimpleGrid cols={{ base: 1, sm: 2, md: 4 }} spacing="lg">

@@ -40,7 +40,10 @@ const Header = () => {
     if (pathname.includes("survey-data")) return "Survey Data";
     if (pathname.includes("news-feeds")) return "News Feeds";
     if (pathname.includes("data-entry")) return "Admin Tools";
-    // if (pathname.includes("data-entry")) return "Data Entry";
+    if (pathname.includes("view-results")) return "Admin Tools";
+    if (pathname.includes("geographic-profiling"))
+      return "Geographic Profiling";
+    if (pathname.includes("voter-records")) return "Voter Records";
     if (pathname.includes("dashboard")) return "Dashboard";
     return "Dashboard";
   };

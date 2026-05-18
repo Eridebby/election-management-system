@@ -70,23 +70,17 @@ const Discounts = () => {
   return (
     <>
       <Stack gap={20}>
-        <Flex
-          justify="space-between"
-          align="center"
-          className="w-full gap-4 flex-wrap"
-        >
-          {/* LEFT SIDE */}
-          <Box className="flex-shrink-0">
+        <Group justify="space-between">
+          <Stack gap={0}>
             <Text fw={600} fz={16}>
               Enter Election Result
             </Text>
-
-            <Text fz={12} c="gray.6">
+            <Text fz={12} c={"#667185"} mt={5}>
               Fill out the form below to submit polling results for a party
               representative.
             </Text>
-          </Box>
-        </Flex>
+          </Stack>
+        </Group>
         <Grid gutter="lg">
           {/* Left Card */}
           <Grid.Col span={{ base: 12, md: 6 }}>

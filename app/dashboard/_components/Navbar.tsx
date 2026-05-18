@@ -26,8 +26,8 @@ const Navbar = () => {
         <Box className="flex items-center justify-between py-4 px-20">
           {/* Left: Logo */}
           <Image
-            // src="/images/site-logo.svg"
-            src="/images/tinubu.svg"
+            src="/images/site-logo.svg"
+            // src="/images/tinubu.svg"
             alt="Logo"
             width={100}
             height={40}

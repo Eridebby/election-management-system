@@ -85,23 +85,17 @@ const Discounts = () => {
   return (
     <>
       <Stack gap={20}>
-        <Flex
-          justify="space-between"
-          align="center"
-          className="w-full gap-4 flex-wrap"
-        >
-          {/* LEFT SIDE */}
-          <Box className="flex-shrink-0">
+        <Group justify="space-between">
+          <Stack gap={0}>
             <Text fw={600} fz={16}>
               Survey Data
             </Text>
-
-            <Text fz={12} c="gray.6">
+            <Text fz={12} c={"#667185"} mt={5}>
               Select variables to compare across elections, regions, or
               demographics.
             </Text>
-          </Box>
-        </Flex>
+          </Stack>
+        </Group>
 
         {/* <Card withBorder radius="md" p="md">
           <Flex gap="md" wrap="wrap">

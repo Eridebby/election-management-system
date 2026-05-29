@@ -106,10 +106,16 @@ const SignUpForm = () => {
                     style={{ width: "100%" }}
                   >
                     <TextInput
-                      label="Full Name"
-                      placeholder="Doe John"
+                      label="First Name"
+                      placeholder="Doe "
                       required
-                      {...form.getInputProps("fullname")}
+                      {...form.getInputProps("firstname")}
+                    />
+                    <TextInput
+                      label="Last Name"
+                      placeholder="John "
+                      required
+                      {...form.getInputProps("lastname")}
                     />
                     <TextInput
                       label="Phone Number"
@@ -117,6 +123,13 @@ const SignUpForm = () => {
                       required
                       type="tel"
                       {...form.getInputProps("phoneNumber")}
+                    />
+                    <TextInput
+                      label="Email Address"
+                      placeholder="johndoe@example.com"
+                      required
+                      type="text"
+                      {...form.getInputProps("emailAddress")}
                     />
                   </SimpleGrid>
 
@@ -127,11 +140,11 @@ const SignUpForm = () => {
                     style={{ width: "100%" }}
                   >
                     <TextInput
-                      label="Email Address"
-                      placeholder="johndoe@example.com"
+                      label="Account Number"
+                      placeholder="Enter your account number"
                       required
-                      type="tel"
-                      {...form.getInputProps("emailAddress")}
+                      maxLength={10}
+                      {...form.getInputProps("accountNumber")}
                     />
 
                     <Select
@@ -152,7 +165,7 @@ const SignUpForm = () => {
                     spacing="md"
                     style={{ width: "100%" }}
                   >
-                    <Select
+                    {/* <Select
                       label="L.G.A"
                       placeholder="Select L.G.A"
                       data={[
@@ -161,17 +174,9 @@ const SignUpForm = () => {
                       ]}
                       required
                       {...form.getInputProps("gender")}
-                    />
-                    <TextInput
-                      label="Account Number"
-                      placeholder="Enter your account number"
-                      required
-                      type="text"
-                      maxLength={10}
-                      {...form.getInputProps("accountNumber")}
-                    />
+                    /> */}
                   </SimpleGrid>
-                  <SimpleGrid
+                  {/* <SimpleGrid
                     cols={2}
                     mt={20}
                     spacing="md"
@@ -200,9 +205,9 @@ const SignUpForm = () => {
                       required
                       {...form.getInputProps("unit")}
                     />
-                  </SimpleGrid>
+                  </SimpleGrid> */}
 
-                  <Box
+                  {/* <Box
                     style={{
                       display: "grid",
                       gridTemplateColumns: "auto 1fr auto", // icon | text | button
@@ -212,7 +217,6 @@ const SignUpForm = () => {
                       width: "100%",
                     }}
                   >
-                    {/* Icon */}
                     <Box
                       style={{
                         width: 40,
@@ -227,7 +231,6 @@ const SignUpForm = () => {
                       <IconUpload size={20} stroke={1.5} color="#6b7280" />
                     </Box>
 
-                    {/* Text with ellipsis */}
                     <Box
                       style={{
                         overflow: "hidden",
@@ -245,7 +248,6 @@ const SignUpForm = () => {
                       </Text>
                     </Box>
 
-                    {/* Hidden FileInput + Button */}
                     <Box>
                       <FileInput
                         style={{ display: "none" }}
@@ -266,7 +268,7 @@ const SignUpForm = () => {
                         Choose file
                       </Button>
                     </Box>
-                  </Box>
+                  </Box> */}
 
                   {/* Submit Button */}
                   <Button

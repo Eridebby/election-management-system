@@ -546,7 +546,7 @@ const navItems: { top: NavItem[]; middle: NavItem[]; bottom: NavItem[] } = {
       path: "/regional-insights",
       icon: IconRegionalInsight,
     },
-    { title: "Compare Data", path: "/survey-data", icon: IconCompareData },
+    { title: "Survey Data", path: "/survey-data", icon: IconCompareData },
     {
       title: "Campaign Strategy",
       path: "/campaign-strategy",

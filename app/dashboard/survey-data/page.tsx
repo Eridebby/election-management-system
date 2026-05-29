@@ -154,6 +154,10 @@ const Discounts = () => {
 
         <Card withBorder radius="md" p="md">
           {/* <SimpleGrid cols={5} spacing="md"> */}
+          <Text fw={600} fz={14} mb={10}>
+            Smart Filters
+          </Text>
+
           <SimpleGrid cols={{ base: 1, sm: 2, md: 3, lg: 5 }} spacing="md">
             {/* <Select
               size="xs"
